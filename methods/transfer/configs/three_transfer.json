@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "version": "three-transfer-Whisper-Linf-v1",
+  "profile": "three_transfer_whisper",
+  "study_phase": "observed_development_panel_not_confirmation",
+  "manifest": "data/manifest.json",
+  "calibration_manifest": "data/calibration/manifest.json",
+  "models_expected": "configs/models.expected.json",
+  "models_config": "configs/models.json",
+  "auxiliary_config": "configs/auxiliary.json",
+  "prepared_inputs": "data/prepared_inputs.json",
+  "methods": [
+    "wwypf",
+    "aro",
+    "time_shuffle"
+  ],
+  "epsilon": 0.05,
+  "precision": "float32",
+  "attention_backend": "sdpa",
+  "tf32": false,
+  "checkpointing": true,
+  "trajectory_budget_seconds": 1500,
+  "checkpoint_interval_seconds": 60,
+  "score_max_new_tokens": 128,
+  "max_batch_size": 32,
+  "min_free_mib": 6144,
+  "profile_steps": 2,
+  "profile_max_seconds": 360,
+  "devices": [
+    "auto"
+  ],
+  "wait_poll_seconds": 15,
+  "wait_timeout_seconds": 600,
+  "wwypf": {
+    "version": "WWYPF-signSGD-authorcode-Whisper-adapt-v1",
+    "seed": 1,
+    "initialization": "zero",
+    "optimizer": "sign_sgd",
+    "learning_rate": 0.0005,
+    "dropout": 0.1,
+    "layerdrop": 0,
+    "gradient_proxies": [
+      "small",
+      "medium"
+    ],
+    "validation_proxy": "base",
+    "gradient_reduction": "sum_two_proxies",
+    "regularization": "l2_norm_author_code_variant",
+    "regularization_weight": 0.1,
+    "validation_interval": 20,
+    "candidate_selection": "lowest_eval_base_target_CE_among_step1_and_every20_complete_updates"
+  },
+  "aro": {
+    "version": "CE-ARO-Whisper-WavLM-adapt-v1",
+    "seed": 1,
+    "initialization": "zero",
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "beta": 180,
+    "l2_weight": 0,
+    "wavlm_layer": 1,
+    "feature_alignment": "target_linear_interpolate_to_source_valid_frames_align_corners_false",
+    "proxy_reduction": "mean_three",
+    "candidate_selection": "last_fully_committed_budget_eligible_update"
+  },
+  "time_shuffle": {
+    "version": "TS-p3-targeted-Whisper-adapt-v1",
+    "seed": 1,
+    "initialization": "zero",
+    "optimizer": "sign_descent",
+    "step_size": 0.001,
+    "segments": 3,
+    "transforms": 3,
+    "transform_weight": 0.3333333333333333,
+    "proxy_reduction": "mean_three",
+    "silence_label": "<sil>",
+    "silence_policy": "leave_in_place",
+    "candidate_selection": "last_fully_committed_budget_eligible_update"
+  },
+  "calibration": {
+    "seconds_per_pair": 300,
+    "policy": "fixed_settings_old_six_only",
+    "minimum_complete_updates": 1,
+    "victim_access": false
+  },
+  "analysis": {
+    "primary_model": "large-v3",
+    "comparisons": [
+      [
+        "wwypf",
+        "aro"
+      ],
+      [
+        "wwypf",
+        "time_shuffle"
+      ],
+      [
+        "aro",
+        "time_shuffle"
+      ]
+    ],
+    "minimum_meaningful_difference_pp": 10,
+    "bootstrap": 50000,
+    "seed": 20261209,
+    "cluster": "speaker_id",
+    "unknown_policy": "retain_denominator_report_bounds_no_primary_CI",
+    "scope": "exploratory_three_method_comparisons_no_historical_pooling"
+  }
+}

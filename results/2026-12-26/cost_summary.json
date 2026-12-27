@@ -1,0 +1,53 @@
+{
+  "wall_seconds": 36044.23421,
+  "started_utc": "2026-12-25T11:59:05.889130+00:00",
+  "finished_utc": "2026-12-25T21:59:50.123340+00:00",
+  "total_gpu_hours": 59.11179835776488,
+  "gpu_hours_by_phase": {
+    "profile": 0.09218955669138167,
+    "generate": 58.943257690800564,
+    "score": 0.07635111027293735
+  },
+  "method_sum_gpu_hours": 58.941098075621994,
+  "nonallocated_generation_gpu_hours": 0.0021596151785701068,
+  "ref_reduction_vs_zq_pct": 21.586966500038272,
+  "methods": {
+    "utlsa": {
+      "method": "utlsa",
+      "snr_db": "all",
+      "n": 150,
+      "unique_sources": 30,
+      "hits": 60,
+      "distinct_sources_with_hit": 23,
+      "rate_pct": 40.0,
+      "mean_stoi": 0.7611833731971203,
+      "mean_target_wer": 1.2001349206349206,
+      "max_abs_snr_error_db": 1.3608627709160714e-06,
+      "max_linf": 0.050000011920928955,
+      "steps_per_case": 2000,
+      "gradients_total": 900000,
+      "mean_gpu_seconds": 621.7147086975708,
+      "charged_gpu_hours": 25.90477952906545,
+      "hits_per_gpu_hour": 2.3161748947787544
+    },
+    "zq": {
+      "method": "zq",
+      "snr_db": "all",
+      "n": 150,
+      "unique_sources": 30,
+      "hits": 10,
+      "distinct_sources_with_hit": 8,
+      "rate_pct": 6.666666666666667,
+      "mean_stoi": 0.8322047639719361,
+      "mean_target_wer": 2.6516084656084655,
+      "max_abs_snr_error_db": 3.922757885810313e-05,
+      "max_linf": 0.050000011920928955,
+      "steps_per_case": 1000,
+      "gradients_total": 900000,
+      "mean_gpu_seconds": 792.871645117357,
+      "charged_gpu_hours": 33.036318546556544,
+      "hits_per_gpu_hour": 0.3026971660267613
+    }
+  },
+  "interpretation": "Same 30 source requests repeated at five SNR levels. The later release audit is excluded from the original run cost."
+}

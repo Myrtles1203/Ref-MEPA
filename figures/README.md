@@ -1,6 +1,6 @@
-# UTLSA 论文数据图目录与分析说明（`figures/`）
+# Ref-MEPA（原 UTLSA）论文图表
 
-本目录汇总 UTLSA 论文的 **9 套出版级矢量数据图（PDF）与对应 Python 绘图脚本**，统一遵循 `figures4papers` 风格（语义蓝/红/绿/中性配色、去顶右边框、黑白打印友好的描边与纹理、内嵌矢量字体 `pdf.fonttype=42`）。
+原系列包含 **9 套出版级矢量数据图（PDF）与对应 Python 绘图脚本**，统一遵循 `figures4papers` 风格（语义蓝/红/绿/中性配色、去顶右边框、黑白打印友好的描边与纹理、内嵌矢量字体 `pdf.fonttype=42`）。
 
 ---
 
@@ -17,6 +17,16 @@
 | **Fig. 7** | `fig7_capacity_and_concordance.{pdf,py}` | §1 / §5.2 / §6.3 机制 | 四模型容量缩放曲线 + 候选级四类交叉分解 |
 | **Fig. 8** | `fig8_steps_efficiency.{pdf,py}` | §6.3 H3 算力效率 | 同预算优化步数（对数轴）vs 留出迁移效率 |
 | **Fig. 9** | `fig9_sensitivity_and_duration.{pdf,py}` | §5.4 / §6.4 / 附录 F | 留一目标稳健性窄带 + 源/目标时长关系分层 |
+| **Fig. 10** | [PDF](../results/2026-12-26/transfer_quality.pdf) · [脚本](fig10_native_snr.py) | 新增实验 | 生成时约束 SNR 的 Ref-MEPA 和 ZQ 迁移曲线 |
+
+### 单独重绘 Fig. 10
+
+Fig. 4 汇总历史输出的实测质量。Fig. 10 来自[独立生成的五档配对实验](../results/2026-12-26/README.md)。横轴是各方法在有效配对上的平均实测 SNR，阴影是逐点 95% Wilson 区间。原脚本 `run_all_figures.py` 仅负责 Fig. 1–9。请在仓库根目录执行以下命令，输出 PNG、PDF 和 SVG。
+
+```bash
+python -m pip install -r methods/native_snr/requirements-plot.txt
+python -B figures/fig10_native_snr.py --output ../curve-figures
+```
 
 ---
 

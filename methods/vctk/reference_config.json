@@ -1,0 +1,52 @@
+{
+  "surrogates": [
+    "base",
+    "small",
+    "medium"
+  ],
+  "epsilon": 0.05,
+  "dtype": "float32",
+  "attention": "sdpa",
+  "tf32": false,
+  "seeds": {
+    "utlsa": 1,
+    "rge": 0,
+    "dgwe": 0,
+    "ce_sum": 1,
+    "full_frame": 1
+  },
+  "learning_rates": {
+    "utlsa": 0.003,
+    "rge": 0.0030517578125,
+    "dgwe": 0.0030517578125,
+    "ce_sum": 0.0015,
+    "full_frame": 0.0015
+  },
+  "ensemble_configs": {
+    "rge": {
+      "epsilon": 0.05,
+      "samples_per_model": 5,
+      "dropout_p": 0.5,
+      "noise_amplitude": 0.1220703125,
+      "momentum": 1.0,
+      "learning_rate": 0.0030517578125,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "adam_epsilon": 1e-08
+    },
+    "dgwe": {
+      "epsilon": 0.05,
+      "samples_per_model": 5,
+      "dropout_p": 0.5,
+      "noise_amplitude": 0.1220703125,
+      "momentum": 1.0,
+      "learning_rate": 0.0030517578125,
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "adam_epsilon": 1e-08
+    }
+  },
+  "initialization_version": "projected-seed1-losses-zero-seed0-native-v1",
+  "version": "librispeech100-time1500-projected-portable-v1",
+  "source_sha256": "d590c93080cc4cfc7ff499b0e00aea2febbc4930d9b84904ca3289533169140f"
+}

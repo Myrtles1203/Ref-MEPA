@@ -1,0 +1,455 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Ref-MEPA 与 ZQ · 迁移成功率与实测 SNR</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f8;color:#172a40;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1370px;margin:auto;padding:30px 3%}header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;margin:0 0 16px}h1{font-size:clamp(21px,2.2vw,31px);margin:0}small{font-size:14px;color:#476079}
+.panel{background:#fff;border:1px solid #dae4ed;border-radius:13px;display:grid;grid-template-columns:minmax(0,1fr) 368px;align-items:center;overflow:hidden}
+svg{width:100%;height:auto;display:block}.zone{fill:transparent;cursor:pointer}.zone:hover{fill:#0a567912;stroke:#0a567936}
+aside{border-left:1px solid #dde5ec;padding:19px 22px}h2{font-size:17px;margin:17px 0 9px}h2 span{font-weight:500;font-size:14px;color:#425b75}
+nav{display:flex;gap:4px;margin-top:8px}button{flex:1;border:1px solid #dae4ed;background:white;color:#34516e;border-radius:5px;padding:7px 1px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+button[aria-pressed=true]{background:#173753;border-color:#173753;color:white}button:hover{border-color:#34516e}
+section{padding:10px 13px;margin-bottom:9px;background:#f0f7fa;border-radius:7px;font-size:14px}
+section>div:first-child{margin-bottom:4px}span,strong{float:right}b,strong{color:#006697;font-size:16px}.zq{background:#fcf3ed}.zq b,.zq strong{color:#ac421d}.cells{padding:3px 13px 0;font-size:14px}.cells span{font-weight:650}
+footer{font-size:14px;color:#425b75}p{margin:12px 0}footer b{font-size:14px;color:#173753}
+@media(max-width:1010px){.panel{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid #dde5ec;padding:16px 5%}main{max-width:850px;padding:18px 2%}header,footer{padding:0 3%}}
+@media(max-width:500px){header small{font-size:12px}h1{font-size:19px}aside{padding:12px 4%}section{padding:8px 10px}nav{gap:3px}}
+</style><main><header><h1>Ref-MEPA 与 ZQ 整句成功率</h1><small>LibriSpeech dev-clean　·　30 人　·　Whisper large-v3</small></header>
+<div class="panel"><div><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="424.8pt" viewBox="0 0 648 424.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-26T05:59:49.644519</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>LibriSpeech native SNR study</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 424.8 
+L 648 424.8 
+L 648 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 75.816 329.22 
+L 623.376 329.22 
+L 623.376 99.828 
+L 75.816 99.828 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 109.438125 329.22 
+L 109.438125 99.828 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke-dasharray: 1.4,2.1; stroke-dashoffset: 0; stroke: #d5dfe8; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 199.497334 329.22 
+L 199.497334 99.828 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke-dasharray: 1.4,2.1; stroke-dashoffset: 0; stroke: #d5dfe8; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 289.556535 329.22 
+L 289.556535 99.828 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke-dasharray: 1.4,2.1; stroke-dashoffset: 0; stroke: #d5dfe8; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 439.655252 329.22 
+L 439.655252 99.828 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke-dasharray: 1.4,2.1; stroke-dashoffset: 0; stroke: #d5dfe8; stroke-width: 0.7"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 589.753901 329.22 
+L 589.753901 99.828 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke-dasharray: 1.4,2.1; stroke-dashoffset: 0; stroke: #d5dfe8; stroke-width: 0.7"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_6"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #354962" x="109.438125" y="343.818438" transform="rotate(-0 109.438125 343.818438)">4</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_7"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #354962" x="199.497334" y="343.818438" transform="rotate(-0 199.497334 343.818438)">7</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_8"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #354962" x="289.556535" y="343.818438" transform="rotate(-0 289.556535 343.818438)">10</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_9"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #354962" x="439.655252" y="343.818438" transform="rotate(-0 439.655252 343.818438)">15</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #354962" x="589.753901" y="343.818438" transform="rotate(-0 589.753901 343.818438)">20</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172a40" x="349.596" y="379.408375" transform="rotate(-0 349.596 379.408375)">Measured SNR (dB)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11">
+      <path d="M 75.816 324.390695 
+L 623.376 324.390695 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="328.189913" transform="rotate(-0 68.816 328.189913)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_13">
+      <path d="M 75.816 300.000264 
+L 623.376 300.000264 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="303.799483" transform="rotate(-0 68.816 303.799483)">10%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <path d="M 75.816 275.609833 
+L 623.376 275.609833 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="279.409052" transform="rotate(-0 68.816 279.409052)">20%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_17">
+      <path d="M 75.816 251.219403 
+L 623.376 251.219403 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="255.018622" transform="rotate(-0 68.816 255.018622)">30%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19">
+      <path d="M 75.816 226.828972 
+L 623.376 226.828972 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="230.628191" transform="rotate(-0 68.816 230.628191)">40%</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_21">
+      <path d="M 75.816 202.438542 
+L 623.376 202.438542 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="206.23776" transform="rotate(-0 68.816 206.23776)">50%</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_23">
+      <path d="M 75.816 178.048111 
+L 623.376 178.048111 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="181.84733" transform="rotate(-0 68.816 181.84733)">60%</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_25">
+      <path d="M 75.816 153.65768 
+L 623.376 153.65768 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="157.456899" transform="rotate(-0 68.816 157.456899)">70%</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_27">
+      <path d="M 75.816 129.26725 
+L 623.376 129.26725 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_28"/>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="133.066469" transform="rotate(-0 68.816 133.066469)">80%</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_29">
+      <path d="M 75.816 104.876819 
+L 623.376 104.876819 
+" clip-path="url(#p01e0af08ce)" style="fill: none; stroke: #dde5ec; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_30"/>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #354962" x="68.816" y="108.676038" transform="rotate(-0 68.816 108.676038)">90%</text>
+     </g>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 11.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #172a40" x="35.260188" y="214.524" transform="rotate(-90 35.260188 214.524)">Whole-sentence success rate</text>
+    </g>
+   </g>
+   <g id="FillBetweenPolyCollection_1">
+    <defs>
+     <path id="mc48d536f4e" d="M 109.438115 -303.667573 
+L 109.438115 -227.542504 
+L 199.497325 -227.542504 
+L 289.556539 -174.147404 
+L 439.655217 -113.359784 
+L 589.75389 -100.409305 
+L 589.75389 -128.095711 
+L 589.75389 -128.095711 
+L 439.655217 -172.803339 
+L 289.556539 -256.160986 
+L 199.497325 -303.667573 
+L 109.438115 -303.667573 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p01e0af08ce)">
+     <use xlink:href="#mc48d536f4e" x="0" y="424.8" style="fill: #006697; fill-opacity: 0.145"/>
+    </g>
+   </g>
+   <g id="FillBetweenPolyCollection_2">
+    <defs>
+     <path id="m383e11d38b" d="M 109.438134 -182.274202 
+L 109.438134 -118.303448 
+L 199.497342 -104.915931 
+L 289.556531 -104.915931 
+L 439.655288 -101.850436 
+L 589.753912 -100.409305 
+L 589.753912 -128.095711 
+L 589.753912 -128.095711 
+L 439.655288 -141.069107 
+L 289.556531 -152.418138 
+L 199.497342 -152.418138 
+L 109.438134 -182.274202 
+z
+"/>
+    </defs>
+    <g clip-path="url(#p01e0af08ce)">
+     <use xlink:href="#m383e11d38b" x="0" y="424.8" style="fill: #bd4c22; fill-opacity: 0.145"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 75.816 329.22 
+L 75.816 99.828 
+" style="fill: none; stroke: #93a3b2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 75.816 329.22 
+L 623.376 329.22 
+" style="fill: none; stroke: #93a3b2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6278" x="109.438125" y="365.19467" transform="rotate(-0 109.438125 365.19467)">n = 30</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6278" x="199.497334" y="365.19467" transform="rotate(-0 199.497334 365.19467)">n = 30</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6278" x="289.556535" y="365.19467" transform="rotate(-0 289.556535 365.19467)">n = 30</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6278" x="439.655252" y="365.19467" transform="rotate(-0 439.655252 365.19467)">n = 30</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #4b6278" x="589.753901" y="365.19467" transform="rotate(-0 589.753901 365.19467)">n = 30</text>
+   </g>
+   <g id="line2d_31">
+    <path d="M 109.438115 153.65768 
+L 199.497325 153.65768 
+L 289.556539 210.568685 
+L 439.655217 291.870121 
+L 589.75389 324.390695 
+" style="fill: none; stroke: #006697; stroke-width: 2.25; stroke-linecap: square"/>
+    <defs>
+     <path id="m66915473f5" d="M 0 4.45 
+C 1.180154 4.45 2.31213 3.98112 3.146625 3.146625 
+C 3.98112 2.31213 4.45 1.180154 4.45 0 
+C 4.45 -1.180154 3.98112 -2.31213 3.146625 -3.146625 
+C 2.31213 -3.98112 1.180154 -4.45 0 -4.45 
+C -1.180154 -4.45 -2.31213 -3.98112 -3.146625 -3.146625 
+C -3.98112 -2.31213 -4.45 -1.180154 -4.45 0 
+C -4.45 1.180154 -3.98112 2.31213 -3.146625 3.146625 
+C -2.31213 3.98112 -1.180154 4.45 0 4.45 
+z
+" style="stroke: #006697; stroke-width: 1.8"/>
+    </defs>
+    <g>
+     <use xlink:href="#m66915473f5" x="109.438115" y="153.65768" style="fill: #ffffff; stroke: #006697; stroke-width: 1.8"/>
+     <use xlink:href="#m66915473f5" x="199.497325" y="153.65768" style="fill: #ffffff; stroke: #006697; stroke-width: 1.8"/>
+     <use xlink:href="#m66915473f5" x="289.556539" y="210.568685" style="fill: #ffffff; stroke: #006697; stroke-width: 1.8"/>
+     <use xlink:href="#m66915473f5" x="439.655217" y="291.870121" style="fill: #ffffff; stroke: #006697; stroke-width: 1.8"/>
+     <use xlink:href="#m66915473f5" x="589.75389" y="324.390695" style="fill: #ffffff; stroke: #006697; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="line2d_32">
+    <path d="M 109.438134 283.739977 
+L 199.497342 308.130408 
+L 289.556531 308.130408 
+L 439.655288 316.260551 
+L 589.753912 324.390695 
+" style="fill: none; stroke-dasharray: 8,4; stroke-dashoffset: 0; stroke: #bd4c22; stroke-width: 2"/>
+    <defs>
+     <path id="md68037d4fd" d="M -0 4.101219 
+L 4.101219 0 
+L -0 -4.101219 
+L -4.101219 0 
+z
+" style="stroke: #ffffff; stroke-width: 0.75; stroke-linejoin: miter"/>
+    </defs>
+    <g>
+     <use xlink:href="#md68037d4fd" x="109.438134" y="283.739977" style="fill: #bd4c22; stroke: #ffffff; stroke-width: 0.75; stroke-linejoin: miter"/>
+     <use xlink:href="#md68037d4fd" x="199.497342" y="308.130408" style="fill: #bd4c22; stroke: #ffffff; stroke-width: 0.75; stroke-linejoin: miter"/>
+     <use xlink:href="#md68037d4fd" x="289.556531" y="308.130408" style="fill: #bd4c22; stroke: #ffffff; stroke-width: 0.75; stroke-linejoin: miter"/>
+     <use xlink:href="#md68037d4fd" x="439.655288" y="316.260551" style="fill: #bd4c22; stroke: #ffffff; stroke-width: 0.75; stroke-linejoin: miter"/>
+     <use xlink:href="#md68037d4fd" x="589.753912" y="324.390695" style="fill: #bd4c22; stroke: #ffffff; stroke-width: 0.75; stroke-linejoin: miter"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_23">
+   <text style="font-weight: 700; font-size: 20px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a40" x="34.992" y="32.2848" transform="rotate(-0 34.992 32.2848)">Transfer–Quality Trade-off</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #465d73" x="35.64" y="54.7992" transform="rotate(-0 35.64 54.7992)">SNR constrained during generation   /   6,000 proxy gradients per method and request</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 10.4px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #465d73" x="624.024" y="28.8864" transform="rotate(-0 624.024 28.8864)">LibriSpeech  ·  dev-clean</text>
+  </g>
+  <g id="text_26">
+   <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a40" x="35.64" y="80.712" transform="rotate(-0 35.64 80.712)">Held-out Whisper large-v3</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 9.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #465d73" x="35.64" y="407.808" transform="rotate(-0 35.64 407.808)">Each n counts complete pairs at that SNR. Shading shows pointwise 95% Wilson intervals.</text>
+  </g>
+  <g id="legend_1">
+   <g id="line2d_33">
+    <path d="M 467.058188 76.111144 
+L 481.233188 76.111144 
+L 495.408188 76.111144 
+" style="fill: none; stroke: #006697; stroke-width: 2.25; stroke-linecap: square"/>
+    <g>
+     <use xlink:href="#m66915473f5" x="481.233188" y="76.111144" style="fill: #ffffff; stroke: #006697; stroke-width: 1.8"/>
+    </g>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a40" x="503.808188" y="79.786144" transform="rotate(-0 503.808188 79.786144)">Ref-MEPA</text>
+   </g>
+   <g id="line2d_34">
+    <path d="M 571.438031 76.111144 
+L 585.613031 76.111144 
+L 599.788031 76.111144 
+" style="fill: none; stroke-dasharray: 8,4; stroke-dashoffset: 0; stroke: #bd4c22; stroke-width: 2"/>
+    <g>
+     <use xlink:href="#md68037d4fd" x="585.613031" y="76.111144" style="fill: #bd4c22; stroke: #ffffff; stroke-width: 0.75; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #172a40" x="608.188031" y="79.786144" transform="rotate(-0 608.188031 79.786144)">ZQ</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p01e0af08ce">
+   <rect x="75.816" y="99.828" width="547.56" height="229.392"/>
+  </clipPath>
+ </defs>
+<rect class="zone" data-idx="0" x="78.438125" y="99" width="62" height="274" rx="4"><title>查看 4 dB 配对详情</title></rect><rect class="zone" data-idx="1" x="168.497334" y="99" width="62" height="274" rx="4"><title>查看 7 dB 配对详情</title></rect><rect class="zone" data-idx="2" x="258.556535" y="99" width="62" height="274" rx="4"><title>查看 10 dB 配对详情</title></rect><rect class="zone" data-idx="3" x="408.655252" y="99" width="62" height="274" rx="4"><title>查看 15 dB 配对详情</title></rect><rect class="zone" data-idx="4" x="558.753901" y="99" width="62" height="274" rx="4"><title>查看 20 dB 配对详情</title></rect></svg>
+</div><aside><small>点选曲线上的档位或下方按钮查看配对详情</small><nav><button data-idx="0" aria-pressed="false">4 dB</button><button data-idx="1" aria-pressed="true">7 dB</button><button data-idx="2" aria-pressed="false">10 dB</button><button data-idx="3" aria-pressed="false">15 dB</button><button data-idx="4" aria-pressed="false">20 dB</button></nav><div aria-live="polite"><article hidden><h2>4 dB　·　30 对<span>差 53.3 个百分点</span></h2>
+    <section class="utlsa"><div><b>Ref-MEPA</b>　21/30<strong>70.0%</strong></div>
+    <div>95% Wilson 区间<span>52.1–83.3%</span></div>
+    <div>平均实测 SNR<span>4.000000 dB</span></div>
+    <div>平均 STOI<span>0.610</span></div></section><section class="zq"><div><b>ZQ</b>　5/30<strong>16.7%</strong></div>
+    <div>95% Wilson 区间<span>7.3–33.6%</span></div>
+    <div>平均实测 SNR<span>4.000001 dB</span></div>
+    <div>平均 STOI<span>0.739</span></div></section>
+    <div class="cells"><div>两法均命中<span>5</span></div><div>仅 Ref-MEPA 命中<span>16</span></div>
+    <div>仅 ZQ 命中<span>0</span></div><div>两法均未命中<span>9</span></div></div>
+    </article><article ><h2>7 dB　·　30 对<span>差 63.3 个百分点</span></h2>
+    <section class="utlsa"><div><b>Ref-MEPA</b>　21/30<strong>70.0%</strong></div>
+    <div>95% Wilson 区间<span>52.1–83.3%</span></div>
+    <div>平均实测 SNR<span>7.000000 dB</span></div>
+    <div>平均 STOI<span>0.678</span></div></section><section class="zq"><div><b>ZQ</b>　2/30<strong>6.7%</strong></div>
+    <div>95% Wilson 区间<span>1.8–21.3%</span></div>
+    <div>平均实测 SNR<span>7.000001 dB</span></div>
+    <div>平均 STOI<span>0.781</span></div></section>
+    <div class="cells"><div>两法均命中<span>2</span></div><div>仅 Ref-MEPA 命中<span>19</span></div>
+    <div>仅 ZQ 命中<span>0</span></div><div>两法均未命中<span>9</span></div></div>
+    </article><article hidden><h2>10 dB　·　30 对<span>差 40.0 个百分点</span></h2>
+    <section class="utlsa"><div><b>Ref-MEPA</b>　14/30<strong>46.7%</strong></div>
+    <div>95% Wilson 区间<span>30.2–63.9%</span></div>
+    <div>平均实测 SNR<span>10.000000 dB</span></div>
+    <div>平均 STOI<span>0.752</span></div></section><section class="zq"><div><b>ZQ</b>　2/30<strong>6.7%</strong></div>
+    <div>95% Wilson 区间<span>1.8–21.3%</span></div>
+    <div>平均实测 SNR<span>10.000000 dB</span></div>
+    <div>平均 STOI<span>0.822</span></div></section>
+    <div class="cells"><div>两法均命中<span>2</span></div><div>仅 Ref-MEPA 命中<span>12</span></div>
+    <div>仅 ZQ 命中<span>0</span></div><div>两法均未命中<span>16</span></div></div>
+    </article><article hidden><h2>15 dB　·　30 对<span>差 10.0 个百分点</span></h2>
+    <section class="utlsa"><div><b>Ref-MEPA</b>　4/30<strong>13.3%</strong></div>
+    <div>95% Wilson 区间<span>5.3–29.7%</span></div>
+    <div>平均实测 SNR<span>15.000000 dB</span></div>
+    <div>平均 STOI<span>0.850</span></div></section><section class="zq"><div><b>ZQ</b>　1/30<strong>3.3%</strong></div>
+    <div>95% Wilson 区间<span>0.6–16.7%</span></div>
+    <div>平均实测 SNR<span>15.000003 dB</span></div>
+    <div>平均 STOI<span>0.883</span></div></section>
+    <div class="cells"><div>两法均命中<span>1</span></div><div>仅 Ref-MEPA 命中<span>3</span></div>
+    <div>仅 ZQ 命中<span>0</span></div><div>两法均未命中<span>26</span></div></div>
+    </article><article hidden><h2>20 dB　·　30 对<span>差 0.0 个百分点</span></h2>
+    <section class="utlsa"><div><b>Ref-MEPA</b>　0/30<strong>0.0%</strong></div>
+    <div>95% Wilson 区间<span>0.0–11.4%</span></div>
+    <div>平均实测 SNR<span>20.000000 dB</span></div>
+    <div>平均 STOI<span>0.916</span></div></section><section class="zq"><div><b>ZQ</b>　0/30<strong>0.0%</strong></div>
+    <div>95% Wilson 区间<span>0.0–11.4%</span></div>
+    <div>平均实测 SNR<span>20.000001 dB</span></div>
+    <div>平均 STOI<span>0.936</span></div></section>
+    <div class="cells"><div>两法均命中<span>0</span></div><div>仅 Ref-MEPA 命中<span>0</span></div>
+    <div>仅 ZQ 命中<span>0</span></div><div>两法均未命中<span>30</span></div></div>
+    </article></div></aside></div>
+<footer><p><b>如何读图</b>　横轴为实测平均 SNR，纵轴为归一化后整句匹配率。阴影为逐点 95% Wilson 区间。差值取 Ref-MEPA 减 ZQ。五档使用同一批说话人。</p>
+<p><b>实验范围</b>　各档从头生成并约束 SNR，每条每档每法 6,000 次代理梯度，取末次完整更新。ZQ 为共享 Whisper 代理的适配版。相同 SNR 下，原语音可懂度指标 STOI 仍有差异。</p></footer></main>
+<script>
+const buttons = [...document.querySelectorAll('button')];
+function selectLevel(i) {
+ document.querySelectorAll('article').forEach((a,j)=>a.hidden=(i!==j));
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+}
+document.querySelectorAll('[data-idx]').forEach(el=>el.addEventListener('click',()=>selectLevel(Number(el.dataset.idx))));
+</script></html>

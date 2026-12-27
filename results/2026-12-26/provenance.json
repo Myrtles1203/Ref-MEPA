@@ -1,0 +1,33 @@
+{
+  "repository": "myrtles/utlsablackbox",
+  "revision": "0c4ae0c83ef5556d4957991fe26d79c712d9f0fc",
+  "prefix": "experiments/native_snr_20261225/",
+  "login_required": true,
+  "date": "2026-12-26",
+  "sha256": {
+    "MODELSCOPE_SHA256SUMS": "cf64dbb854855c6a4b2c7aa4080fbcec33ba7d61d4b8a4d7ae53c8e34107fcd7",
+    "REPORT.zh-CN.md": "da4909e8e42404a3be41dbc2f6cdc913cbd83b62f335805ce6ea8f01a5a30a37",
+    "audio_index.csv": "b8e0834ebf55eed7a7ee6e67fd3c2b3a143c2aa91c71e52cd7d071fc26fd18ed",
+    "batches.csv": "11f6863239a4c740464f36298098bd465c805a5fd27d232190eb964a9fc86418",
+    "candidate_seal.json": "9a5e64e5fad943e7554c259660e17d0ab79ec8e83f9ae7a97927864296055e55",
+    "checkpoint_summary.json": "e9331ba9549b59c09a9c987133bc5eb551eafea107b0cbd6e6c2f1318845d227",
+    "cost_summary.json": "5523dd4c52462fb624d7e5c00df77604090edc63bb0c0627a509c2b3d83668dc",
+    "explore.html": "1d9f4c20204ddea7bb168c975b7c2590af1bfdf6f21c011e5447e98418699bdd",
+    "heldout_scores.jsonl": "331e93a46ff70bc14ff3975d86ddbc1d15847110f5d4cfec54ec4052e7ff0ccf",
+    "measurements.csv": "12cca3044b0bde714aa42fb3535866344b03778e20fbf2dbd54dd41748674c56",
+    "method_cost_quality.csv": "16b14f95cb95af6542b03470e9f35cd8ecea1d9c4d06de49ffc12ba69f0d9b35",
+    "paired.csv": "b8f769839b67e7c3686a6c41e9abb9387e109f2ee9f3d25ee5293ed7dcdc272a",
+    "paired_mcnemar_exploratory.csv": "5f8e6128c5cf915eb710092c289f0d11482961741460920d6ff7b49b91f7b4b1",
+    "protocol.json": "cbdf23d7c7fc71c3f2011c5e2f56376e1f2e5ba9a304688fed0bcbe4f488e2d3",
+    "release_checks.json": "901a646f25a6648c5ebf2e2825d597b8cdd4dbe234e61e24d341daec02590f12",
+    "replay.json": "f464323207b1f4707e767fff0e499dc89236781b44ecd5b101a564784f96045f",
+    "requests.json": "c2d297043d4af859e80b712d20fe3c775337fa89130e57e29d642f6f66962992",
+    "summary.csv": "a55a7f79b78963614a432b3156f505ff0ad8a936ac1c6c6748a31dc20763e12d",
+    "summary.json": "32a843ced2970da6d9e4c8d6f2f508620d6fe6d561acf140b48f36b2fd53d110",
+    "transfer_quality.pdf": "26df72707521897b10fa57fcb2053c7f1a44aac201049094eb0326318f5b0cf5",
+    "transfer_quality.png": "5281807e2cbd9d94d1b4b13d0708e23c22454f5116222ee334449137e95faa01",
+    "transfer_quality.svg": "d8fa4f8cbe47835e208d127cb043d2958f29cb66f5a919fae50d98ae7e4a890b",
+    "waveform_recheck.csv": "59d5ccf874e76d92c5021cf9e1d8a25bd1a1098220e83aa14e29839b1e2b8a62"
+  },
+  "source": "Project records are from the release at the stated ModelScope revision. requests.json is project/data/curve.json from audit_bundle.zip. Paths in audio_index.csv are relative to the extracted media directory. ModelScope files remain unchanged."
+}

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "version": "native-snr-ls30-g6000-v1",
+  "profile": "fair_whisper",
+  "study_phase": "observed_development_panel_not_confirmation",
+  "manifest": "data/curve.json",
+  "calibration_manifest": "data/calibration/manifest.json",
+  "models_expected": "configs/models.expected.json",
+  "models_config": "configs/models.json",
+  "methods": [
+    "utlsa",
+    "zq"
+  ],
+  "epsilon": 0.05,
+  "precision": "float32",
+  "attention_backend": "sdpa",
+  "tf32": false,
+  "checkpoint_interval_seconds": 60,
+  "score_max_new_tokens": 128,
+  "max_batch_size": 5,
+  "memory_fraction": 0.85,
+  "profile_steps": 2,
+  "profile_max_seconds": 240,
+  "devices": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "utlsa": {
+    "version": "UTLSA-independent-batch-v1",
+    "seed": 1,
+    "learning_rate": 0.003,
+    "gradient_boost_interval": 20,
+    "gradient_boost_threshold": 1e-07,
+    "gradient_boost_factor": 100000,
+    "target_frame_margin": 10,
+    "loss_scale": 1000,
+    "candidate_selection": "last_complete_update"
+  },
+  "zq": {
+    "version": "ZQ-sharedWhisper-Linf-v1",
+    "seed": 1,
+    "alpha": 0.1,
+    "eta": 1.0,
+    "sigma": 0.001,
+    "c1": 1e-06,
+    "c2": 0.0001,
+    "relative_floor": 0.0001,
+    "search_stride": 0.1,
+    "search_max_scale": 3.0,
+    "placement_count": 5,
+    "max_init_seconds": null,
+    "max_init_evaluations": 80,
+    "proxy_check_interval": 10,
+    "candidate_selection": "last_complete_outer",
+    "coefficient_provenance": "explicit_local_choices_not_reported_author_hyperparameters",
+    "initialization": "bounded_evaluation_count_only"
+  },
+  "zq_calibration": {
+    "reference": "round2_previous_six_disjoint_development_pairs",
+    "recalibrated": false
+  },
+  "analysis": {
+    "primary_model": "large-v3",
+    "primary_comparison": [
+      "utlsa",
+      "zq"
+    ],
+    "bootstrap": 10000,
+    "seed": 20261225,
+    "cluster": "speaker_id",
+    "unknown_policy": "report_counts_and_bounds_use_complete_pairs_for_curve",
+    "interval": "pointwise_95_Wilson"
+  },
+  "score_models": [
+    "large-v3"
+  ],
+  "decode_batch_size": 1,
+  "native_snr": {
+    "levels": [
+      4,
+      7,
+      10,
+      15,
+      20
+    ],
+    "profile_db": 10,
+    "tolerance_db": 0.001,
+    "steps": {
+      "utlsa": 2000,
+      "zq": 1000
+    },
+    "gradients_per_pair": 6000,
+    "source_manifest_sha256": "7deb969ab8973221d910bd0475107779cd91793891efff772cb1425b0fff65c1",
+    "manifest_sha256": "c2d297043d4af859e80b712d20fe3c775337fa89130e57e29d642f6f66962992",
+    "panel_selection_sha256": "7859c2eaff2f7f1b783a818e8efde8dfa67f5ffab2900038bf74ecf2a00e5ca1",
+    "prior_calibration_sha256": "d131b7572faa579c6509750d83ccbe61571019267a1e61f664c9f46843fcc661",
+    "profile": "shared_whisper_round2_frozen_coefficients",
+    "quality": "per_update_bounded_fixed_energy",
+    "zq_probe": "project_to_same_snr_STE",
+    "endpoint": "last_complete_update_no_proxy_ranking"
+  }
+}

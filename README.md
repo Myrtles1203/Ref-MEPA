@@ -1,12 +1,30 @@
-# UTLSA 音频定向转录研究
+# Ref-MEPA（原 UTLSA）音频定向转录研究
 
-**[论文架构与附录规划](docs/paper_structure.md)**　·　[九方法主实验](results/2026-12-19/README.md)　·　[六条件消融与补充统计](results/2026-12-20/README.md)　·　[历史结果](results/2026-12-15/README.md)
+[方法与环境](methods/README.md) · [生成阶段固定 SNR 的实验](results/2026-12-26/README.md) · [8 组配对试听](examples/README.md) · [九方法主实验](results/2026-12-19/README.md) · [六条件消融](results/2026-12-20/README.md) · [论文图表](figures/README.md)
 
-生成时不查询留出的语音识别模型，能否让它输出完整的指定句子？UTLSA 用多个 Whisper 编码器比较候选与目标录音的表征，在目标时长对应的前缀上聚合差异。我们用封存后的音频检验整句迁移，并同时报告目标词错误率和扰动代价。
+生成音频时不查询留出的语音识别模型，能否让它输出完整的指定句子？Ref-MEPA 使用多个 Whisper 编码器比较候选音频与目标录音的表征，在目标时长对应的前缀上聚合差异。我们先封存候选音频，再用 Whisper large-v3 检验整句迁移，同时报告目标词错误率和扰动代价。历史表格和代码保留原名 UTLSA 及字段 `utlsa`。
 
-**截至 2026 年 12 月 20 日，VCTK100 九方法主实验和六条件消融均已完成。** UTLSA 在留出的 Whisper large-v3 上命中 83/100。三个代理同时命中的请求只有 39 条，另有 44 条在代理未全部命中时仍成功迁移。
+## 生成时固定 SNR 后，两种方法的迁移成功率如何变化？
 
-## 九方法主实验
+在 LibriSpeech dev-clean 的同一组 30 条请求上，两种方法分别从头生成五档音频，每档每条各用 6,000 次代理梯度。**差距最大的是 7 dB 档**，Ref-MEPA 命中 21 条，ZQ 命中 2 条，相差 63.3 个百分点。到 20 dB 时两法均未命中。
+
+![Ref-MEPA 和 ZQ 在五档实测 SNR 下的整句命中率，阴影为逐点 95% Wilson 区间](results/2026-12-26/transfer_quality.png)
+
+| 实测平均 SNR（四舍五入） | 4 dB | 7 dB | 10 dB | 15 dB | 20 dB |
+|---|---:|---:|---:|---:|---:|
+| Ref-MEPA 整句命中 | 21/30 | 21/30 | 14/30 | 4/30 | 0/30 |
+| ZQ 整句命中 | 5/30 | 2/30 | 2/30 | 1/30 | 0/30 |
+| 配对差值（百分点） | +53.3 | +63.3 | +40.0 | +10.0 | 0.0 |
+
+所有 150 对都取得了完整评分。两法的实测 SNR 相差最多 0.00003902 dB，但 ZQ 在各档的平均 STOI 都更高。**等 SNR 只对齐了同一源语音的扰动能量，听感和可懂度仍可能不同。** 每档复用同一批 30 位说话人，结论限于这一开发子集。
+
+[区间、成本与复核步骤](results/2026-12-26/README.md) · [统计表](results/2026-12-26/summary.csv) · [逐对转录](results/2026-12-26/paired.csv) · [图表 PDF](results/2026-12-26/transfer_quality.pdf) · [试听与失败案例](examples/README.md)
+
+GitHub 提供方法、配置、复核脚本、逐条判定和精选音频。[ModelScope 数据集](https://modelscope.cn/datasets/myrtles/utlsablackbox) 的 `experiments/native_snr_20261225/` 保存本轮 300 条最终 WAV、生成日志与审计包。下载时请登录 ModelScope。
+
+## VCTK100 九方法主实验
+
+在这组 100 条请求中，UTLSA 在留出的 Whisper large-v3 上命中 83 条。三个代理同时命中 39 条，另有 44 条在代理未全部命中时仍成功迁移。
 
 [主表 CSV](results/2026-12-19/main_results.csv) · [配对比较](results/2026-12-19/paired_comparisons.csv) · [逐请求判定](results/2026-12-19/outcomes.csv) · [逐条来源](results/2026-12-20/main_source/main_provenance.csv)
 
@@ -55,6 +73,8 @@
 
 ## 其他结果与历史归档
 
+[论文架构与附录规划](docs/paper_structure.md) · [历史结果](results/2026-12-15/README.md)
+
 | 内容 | 入口 |
 |---|---|
 | LibriSpeech dev-clean 与 VCTK 早期三法比较、音质及只读引文任务 | [2026-12-15 证据汇总](docs/evidence_summary.md) · [归档说明](results/2026-12-15/README.md) · [跨数据集 CSV](results/2026-12-15/comparison.csv) |
@@ -69,7 +89,7 @@ LibriSpeech 第二轮的 UTLSA 和 ZQ 在 large-v3 上分别命中 67 和 18 条
 
 ## 本地复核
 
-从仓库根目录运行以下命令。标准库检查适用 Python 3.10 及以上版本，涵盖全仓文件摘要、历史归档、九方法、六条件和补充统计。
+从仓库根目录运行以下命令。标准库检查适用 Python 3.10 及以上版本，涵盖全仓文件摘要、历史归档、九方法、六条件、补充统计及五档 SNR 曲线。请在干净的检出目录中运行，全仓校验会检查是否存在清单外的文件。
 
 ```bash
 python3 -B scripts/check_results.py
@@ -77,6 +97,7 @@ python3 -B scripts/check_snapshot.py
 python3 -B scripts/check_vctk100.py
 python3 -B scripts/check_ablation.py
 python3 -B scripts/check_supplements.py
+python3 -B scripts/check_native_snr.py
 ```
 
 安装 NumPy 后可复算九方法和消融的配对区间。复核使用已保存的统计和判定，无需音频或模型。

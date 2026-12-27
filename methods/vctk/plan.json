@@ -1,0 +1,73 @@
+{
+  "study": "vctk100-20261214-v1",
+  "corpus": "CSTR VCTK 0.92 mic1",
+  "seed": 20261214,
+  "formal_n": 100,
+  "smoke_n": 4,
+  "formal_seconds": 1500,
+  "smoke_seconds": 118,
+  "devices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "formal_batch_size": 5,
+  "checkpoint_seconds": 60,
+  "smoke_checkpoint_seconds": 30,
+  "epsilon": 0.05,
+  "methods": [
+    "utlsa",
+    "zq",
+    "aro"
+  ],
+  "models": [
+    "base",
+    "small",
+    "medium",
+    "large-v3"
+  ],
+  "proxy_models": [
+    "base",
+    "small",
+    "medium"
+  ],
+  "primary_model": "large-v3",
+  "primary_comparison": [
+    "utlsa",
+    "zq"
+  ],
+  "secondary_comparison": [
+    "utlsa",
+    "aro"
+  ],
+  "bootstrap": 50000,
+  "gate_pp": 10,
+  "prior_local_used_gpu_h": 28.51,
+  "prior_local_limit_gpu_h": 30,
+  "additional_limit_gpu_h": 140,
+  "smoke_limit_gpu_h": 1.49,
+  "formal_limit_gpu_h": 140,
+  "tts": {
+    "voice": "en-us",
+    "rate": 160
+  },
+  "formal_targets": [
+    "Rain fell before sunrise.",
+    "Yellow leaves covered the path.",
+    "The quiet garden smelled of roses.",
+    "A blue umbrella lay beside the window.",
+    "Two children watched the clouds drift away.",
+    "Fresh apples filled a wooden bowl.",
+    "The morning train crossed the valley.",
+    "Soft music floated through the empty hall.",
+    "A little bird rested on the fence.",
+    "After lunch the visitors walked along the river."
+  ],
+  "smoke_targets": [
+    "The kettle was warm.",
+    "Clouds gathered above the lake.",
+    "The old clock struck ten.",
+    "A brown rabbit crossed the field."
+  ]
+}

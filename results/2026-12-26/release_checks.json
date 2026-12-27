@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "release_date": "2026-12-27",
+  "official_utc": "2026-12-25T21:59:50.123340+00:00",
+  "formal_candidates": 300,
+  "complete_pairs": 150,
+  "levels_db": [
+    4,
+    7,
+    10,
+    15,
+    20
+  ],
+  "full_waveform_checks": 300,
+  "source_audio": 30,
+  "target_audio": 10,
+  "duplicate_or_missing_scores": 0,
+  "source_generated_waveform_max_error_db": 3.9227578888301196e-05,
+  "generation_batch_count": 60,
+  "events": 242430,
+  "progress_check": {
+    "status": "PASS",
+    "checkpoint_count": 3522,
+    "intermediate_wave_count": 17610,
+    "max_snr_error_db": 4.364198830142385e-05,
+    "max_peak": 0.050000011920928955
+  },
+  "evaluation": "Whisper large-v3",
+  "evaluation_replay": {
+    "same_tokens": 300,
+    "same_text": 300,
+    "same_hit": 300,
+    "same_truncation": 300
+  },
+  "original_sha256": {
+    "project/data/curve.json": "c2d297043d4af859e80b712d20fe3c775337fa89130e57e29d642f6f66962992",
+    "project/configs/curve.json": "cbdf23d7c7fc71c3f2011c5e2f56376e1f2e5ba9a304688fed0bcbe4f488e2d3",
+    "project/configs/curve_selection.json": "7859c2eaff2f7f1b783a818e8efde8dfa67f5ffab2900038bf74ecf2a00e5ca1",
+    "analyse_curve.py": "8f751f375477a127bdd17b3ec1bbca67064f610d8ef0b2f122cc9eaa27b43aa6",
+    "run/run_plan.json": "b1fe7c27194fa29799cea387c02779a162d9ca433c10fc6244eb817c088f7e31",
+    "run/candidate_seal.json": "9a5e64e5fad943e7554c259660e17d0ab79ec8e83f9ae7a97927864296055e55",
+    "run/scoring/rows.jsonl": "331e93a46ff70bc14ff3975d86ddbc1d15847110f5d4cfec54ec4052e7ff0ccf"
+  },
+  "replay_sha256": "f464323207b1f4707e767fff0e499dc89236781b44ecd5b101a564784f96045f",
+  "audio_archive_sha256": "96e7cd5850034795ccd53d1a2e8bc0fdb9061ff25f433229649917ed28dd5a47",
+  "trace_archive_sha256": "d86c05454d5c60a8aa0e85d756271a0487203df32fb5a8595103c671128367cc",
+  "exclusions": [
+    "model weights",
+    "optimizer checkpoint binaries",
+    "intermediate WAVs"
+  ],
+  "privacy": "Host paths, PIDs and hardware identifiers are redacted in portable logs. See redactions.json and original_sha256.json in audit_bundle.zip."
+}
