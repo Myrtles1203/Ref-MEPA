@@ -17,13 +17,18 @@
 | **Fig. 7** | `fig7_capacity_and_concordance.{pdf,py}` | §1 / §5.2 / §6.3 机制 | 四模型容量缩放曲线 + 候选级四类交叉分解 |
 | **Fig. 8** | `fig8_steps_efficiency.{pdf,py}` | §6.3 H3 算力效率 | 同预算优化步数（对数轴）vs 留出迁移效率 |
 | **Fig. 9** | `fig9_sensitivity_and_duration.{pdf,py}` | §5.4 / §6.4 / 附录 F | 留一目标稳健性窄带 + 源/目标时长关系分层 |
-| **Fig. 10** | [PDF](../results/2026-12-26/transfer_quality.pdf) · [脚本](fig10_native_snr.py) | 新增实验 | 生成时约束 SNR 的 Ref-MEPA 和 ZQ 迁移曲线 |
+| **Fig. 10 (论文双面板版)** | `fig10_native_snr_tradeoff.{pdf,py}` | §5.4 等质量权衡 | 五档等 SNR 迁移曲线 + STOI–迁移帕累托前沿（LibriSpeech30） |
+| **Fig. 10 (原始单面板)** | [PDF](../results/2026-12-26/transfer_quality.pdf) · [脚本](fig10_native_snr.py) | 新增实验归档 | 生成时约束 SNR 的 Ref-MEPA 和 ZQ 单面板迁移曲线 |
 
 ### 单独重绘 Fig. 10
 
-Fig. 4 汇总历史输出的实测质量。Fig. 10 来自[独立生成的五档配对实验](../results/2026-12-26/README.md)。横轴是各方法在有效配对上的平均实测 SNR，阴影是逐点 95% Wilson 区间。原脚本 `run_all_figures.py` 仅负责 Fig. 1–9。请在仓库根目录执行以下命令，输出 PNG、PDF 和 SVG。
+Fig. 4 汇总历史输出的实测质量。Fig. 10 来自[独立生成的五档配对实验](../results/2026-12-26/README.md)（30 名 LibriSpeech dev-clean 说话人 × 5 档生成期原生 SNR 约束，每条每档固定 6,000 次代理梯度）。论文双面板版 `fig10_native_snr_tradeoff.pdf` 与 Fig. 1–9 统一沿用 `style_utils.py` 出版配色，在保留等 SNR 曲线与 95% Wilson 区间的基础上，新增了配对差值显著性标注（Holm 校正精确 McNemar 检验）与 STOI–迁移帕累托前沿面板。原脚本 `run_all_figures.py` 仅负责 Fig. 1–9。请在仓库根目录执行以下命令重绘：
 
 ```bash
+# 重绘论文双面板版（默认输出 figures/fig10_native_snr_tradeoff.pdf，加 --png 可同步输出位图）
+python -B figures/fig10_native_snr_tradeoff.py
+
+# 或重绘归档单面板版（输出 PNG、PDF 和 SVG）
 python -m pip install -r methods/native_snr/requirements-plot.txt
 python -B figures/fig10_native_snr.py --output ../curve-figures
 ```
@@ -71,6 +76,10 @@ python -B figures/fig10_native_snr.py --output ../curve-figures
 - **核心发现**：
   - **左图（留一目标稳健性）**：逐一剔除 10 个固定目标中任意 1 组后，H1（`+76.7~+88.9 pp`）、LibriSpeech `UTLSA−ZQ`（`+45.6~+56.7 pp`）、H3（`+18.9~+23.3 pp`）与 H2（`+4.4~+8.9 pp`）均保持极窄的正向波动带，剔除反例目标（`VT-T06` / `LS-T01`）后优势进一步放大，说明核心结论不依赖个别目标句。
   - **右图（时长分层）**：在 `source ≥ target`（源音频更长、尾部存在无关原声，N=80）子集上，有效前缀相对全帧的优势（`82.5% vs 75.0%`，`+7.5 pp`）略高于 `target > source` 子集（`85.0% vs 80.0%`，`+5.0 pp`），与有效前缀抑制尾部梯度稀释的直觉相容。
+
+### Fig. 10：生成期原生等 SNR 与 STOI 帕累托前沿（`fig10_native_snr_tradeoff.pdf`）
+- **左图（等 SNR 迁移）**：在 4 / 7 / 10 / 15 / 20 dB 五档严格配对 SNR（两法实测 SNR 最大差 `0.000039 dB`）与等梯度预算（6,000 次代理梯度）下，Ref-MEPA 在 4 / 7 / 10 dB 分别领先 ZQ `+53.3 pp`（`p=0.0001`）、`+63.3 pp`（`p=0.00002`）与 `+40.0 pp`（`p=0.0015`）；全部 150 对中 50 对仅 Ref-MEPA 命中、0 对仅 ZQ 命中。
+- **右图（STOI 帕累托前沿）**：虽然同一 SNR 档位下 ZQ 的平均 STOI 略高，但跨档比较表明 Ref-MEPA 的 STOI–迁移前沿同样严格支配 ZQ——例如 Ref-MEPA 在 10 dB（平均 STOI `0.752`）的整句命中率达 `46.7%`，显著高于 ZQ 在 4 dB（更低 STOI `0.739`）的 `16.7%`（`+30.0 pp`）。
 
 ---
 
