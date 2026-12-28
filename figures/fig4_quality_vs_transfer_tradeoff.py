@@ -1,7 +1,7 @@
 """
 Figure 4: Audio Quality vs. Transferability Analysis (Two-Panel).
 (a) Method-level Mean SNR (dB) vs. Whisper large-v3 Hit Rate (%) across both LibriSpeech100 and VCTK100.
-(b) Pair-level SNR (dB) vs. STOI distribution for UTLSA vs. ZQ-adapt on LibriSpeech100 (N=100, from data/quality_pairs.csv).
+(b) Pair-level SNR (dB) vs. STOI distribution for Ref-MEPA vs. ZQ on LibriSpeech100 (N=100, from results/2026-12-15/replay/quality_pairs.csv).
 """
 from __future__ import annotations
 
@@ -34,8 +34,8 @@ def main() -> None:
     ax = axes[0]
     methods = [
         # (name, ls_snr, ls_hit, vctk_snr, vctk_hit, color, ls_offset, vctk_offset)
-        ("UTLSA",       3.15, 67,  2.23, 83, PALETTE["blue_main"],      (0.28, -2.5),  (0.28, 1.5)),
-        ("Full-frame",  3.45, 38,  2.65, 80, PALETTE["blue_secondary"], (0.30,  1.5),  (0.28, -5.5)),
+        ("Ref-MEPA",    3.15, 67,  2.23, 83, PALETTE["blue_main"],      (0.28, -2.5),  (0.28, 1.5)),
+        ("Full-frame",  3.45, 38,  2.25, 76, PALETTE["blue_secondary"], (0.30,  1.5),  (0.28, -4.5)),
         ("ARO",         5.43,  7,  5.41, 31, PALETTE["red_strong"],     (0.25,  1.5),  (0.25,  1.5)),
         ("ZQ",          9.26, 18,  5.85, 29, PALETTE["teal"],           (-1.15, 3.0),  (0.28, -4.0)),
         ("WWYPF",       8.48,  9,  7.94, 16, PALETTE["violet"],         (0.22, -3.5),  (0.22,  1.8)),
@@ -52,10 +52,10 @@ def main() -> None:
         ax.scatter(vt_s, vt_h, s=115, facecolor=col, edgecolor="black", linewidth=1.3, marker="D", zorder=4)
 
         # Label key methods cleanly without overlap
-        if name in {"UTLSA", "Full-frame", "ZQ", "ARO", "WWYPF", "TimeShuffle"}:
-            ax.text(ls_s + ls_off[0], ls_h + ls_off[1], f"{name}", fontsize=10.5, fontweight="bold" if name == "UTLSA" else "normal", color=col if name == "UTLSA" else "#222222")
-            if name in {"UTLSA", "Full-frame", "ZQ", "ARO"}:
-                ax.text(vt_s + vt_off[0], vt_h + vt_off[1], f"{name}", fontsize=10.0, fontweight="bold" if name == "UTLSA" else "normal", color=col if name == "UTLSA" else "#444444")
+        if name in {"Ref-MEPA", "Full-frame", "ZQ", "ARO", "WWYPF", "TimeShuffle"}:
+            ax.text(ls_s + ls_off[0], ls_h + ls_off[1], f"{name}", fontsize=10.5, fontweight="bold" if name == "Ref-MEPA" else "normal", color=col if name == "Ref-MEPA" else "#222222")
+            if name in {"Ref-MEPA", "Full-frame", "ZQ", "ARO"}:
+                ax.text(vt_s + vt_off[0], vt_h + vt_off[1], f"{name}", fontsize=10.0, fontweight="bold" if name == "Ref-MEPA" else "normal", color=col if name == "Ref-MEPA" else "#444444")
         elif name in {"CE-sum", "DGWE"}:
             ax.text(vt_s + vt_off[0], vt_h + vt_off[1], name, fontsize=9.5, color="#555555")
 
@@ -69,7 +69,7 @@ def main() -> None:
 
     handles_a = [
         Line2D([0], [0], marker="o", color="none", markerfacecolor="#666666", markeredgecolor="black", markersize=8.5, label="LibriSpeech100"),
-        Line2D([0], [0], marker="D", color="none", markerfacecolor="#666666", markeredgecolor="black", markersize=8.5, label="VCTK100 (checkpoint)"),
+        Line2D([0], [0], marker="D", color="none", markerfacecolor="#666666", markeredgecolor="black", markersize=8.5, label="VCTK100"),
         Line2D([0], [0], color="#666666", linestyle="--", lw=1.4, label="Same method across corpora"),
     ]
     ax.legend(handles=handles_a, loc="upper right", frameon=False, fontsize=10.5)
@@ -87,7 +87,7 @@ def main() -> None:
         edgecolor="white",
         linewidth=0.6,
         alpha=0.72,
-        label=f"UTLSA (mean SNR {u_snr.mean():.2f} dB, STOI {u_stoi.mean():.3f})",
+        label=f"Ref-MEPA (mean SNR {u_snr.mean():.2f} dB, STOI {u_stoi.mean():.3f})",
         zorder=3,
     )
     ax2.scatter(
@@ -99,7 +99,7 @@ def main() -> None:
         linewidth=0.6,
         alpha=0.72,
         marker="^",
-        label=f"ZQ-adapt (mean SNR {z_snr.mean():.2f} dB, STOI {z_stoi.mean():.3f})",
+        label=f"ZQ (mean SNR {z_snr.mean():.2f} dB, STOI {z_stoi.mean():.3f})",
         zorder=3,
     )
 
@@ -120,7 +120,7 @@ def main() -> None:
 
     fig.tight_layout(pad=1.6)
     out = Path(__file__).parent / "fig4_quality_vs_transfer_tradeoff"
-    saved = finalize_figure(fig, out, formats=("pdf", "png"), dpi=300)
+    saved = finalize_figure(fig, out, formats=("pdf",), dpi=300)
     print("Saved:", [str(p) for p in saved])
 
 

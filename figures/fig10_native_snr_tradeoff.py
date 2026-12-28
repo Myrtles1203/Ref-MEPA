@@ -275,7 +275,7 @@ def main() -> None:
         Line2D([0], [0], color=blue, lw=2.6, marker="o", markersize=8, markerfacecolor="white",
                markeredgecolor=blue, markeredgewidth=2.1, label="Ref-MEPA (6,000 proxy grads)"),
         Line2D([0], [0], color=red, lw=2.2, ls="--", marker="D", markersize=6.5, markerfacecolor=red,
-               markeredgecolor="white", markeredgewidth=0.9, label="ZQ-adapt (6,000 proxy grads)"),
+               markeredgecolor="white", markeredgewidth=0.9, label="ZQ (6,000 proxy grads)"),
         Patch(facecolor="#94A3B8", alpha=0.22, edgecolor="none",
               label="95% Wilson CI  |  ** p<0.01, *** p<0.001 (Holm McNemar)"),
     ]
